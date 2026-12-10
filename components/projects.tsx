@@ -25,7 +25,7 @@ const projects: Project[] = [
       "Real-time analytics platform with live data visualizations, customizable widgets, and a command palette.",
     tags: ["Next.js", "TypeScript", "D3.js"],
     year: "2026",
-    image: "/images/skyline-1.jpg",
+    image: "/images/batman/bat-6.jpg",
     link: "/work/nebula-dashboard",
   },
   {
@@ -34,7 +34,7 @@ const projects: Project[] = [
       "Headless e-commerce experience with 3D product previews, cart micro-interactions, and one-page checkout.",
     tags: ["React", "Three.js", "Stripe"],
     year: "2025",
-    image: "/images/cityscape.jpg",
+    image: "/images/batman/bat-1.jpg",
     link: "/work/aurora-commerce",
   },
   {
@@ -43,7 +43,7 @@ const projects: Project[] = [
       "A Netflix-style streaming clone with plan selection, email validation, and animated FAQ sections.",
     tags: ["Next.js", "Framer Motion", "Clone"],
     year: "2025",
-    image: "/images/nyc.jpg",
+    image: "/images/batman/bat-2.jpg",
     link: "/work/streamflix",
   },
   {
@@ -52,7 +52,7 @@ const projects: Project[] = [
       "Award-style portfolio featuring WebGL particle fields, scroll-driven storytelling, and page transitions.",
     tags: ["Next.js", "GSAP", "WebGL"],
     year: "2024",
-    image: "/images/night-dark.jpg",
+    image: "/images/batman/bat-3.jpg",
     link: "/work/orbit-portfolio",
   },
   {
@@ -61,7 +61,7 @@ const projects: Project[] = [
       "Streaming interface with audio-reactive visualizers, waveform scrubbing, and playlist drag-and-drop.",
     tags: ["React", "Web Audio API"],
     year: "2024",
-    image: "/images/shanghai.jpg",
+    image: "/images/batman/bat-7.jpg",
     link: "/work/echo-music",
   },
   {
@@ -70,7 +70,7 @@ const projects: Project[] = [
       "Interactive travel journal with parallax maps, cinematic photo reveals, and itinerary animations.",
     tags: ["Next.js", "Mapbox", "Lenis"],
     year: "2023",
-    image: "/images/bridge.jpg",
+    image: "/images/batman/bat-5.jpg",
     link: "/work/terra-travel",
   },
 ];

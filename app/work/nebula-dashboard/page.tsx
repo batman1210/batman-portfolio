@@ -37,7 +37,7 @@ export default function NebulaDashboard() {
   return (
     <main className="min-h-screen bg-[#0b0714] px-6 pb-24 pt-24 text-white md:px-12">
       <WorkBack />
-      <WorkHero image="/images/skyline-1.jpg" caseNumber="01" />
+      <WorkHero image="/images/batman/bat-6.jpg" caseNumber="01" />
 
       <section className="mx-auto max-w-6xl">
         <motion.p

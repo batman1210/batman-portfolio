@@ -29,7 +29,7 @@ export default function AuroraCommerce() {
   return (
     <main className="min-h-screen bg-[#f5f2ec] px-6 pb-24 pt-24 text-[#12211c] md:px-12">
       <WorkBack />
-      <WorkHero image="/images/cityscape.jpg" caseNumber="02" />
+      <WorkHero image="/images/batman/bat-1.jpg" caseNumber="02" />
 
       {/* Cart button */}
       <button

@@ -51,7 +51,7 @@ export default function TerraTravel() {
   return (
     <main className="min-h-screen bg-[#faf6ef] text-[#2d2318]">
       <WorkBack />
-      <WorkHero image="/images/bridge.jpg" caseNumber="06" />
+      <WorkHero image="/images/batman/bat-5.jpg" caseNumber="06" />
 
       {/* Parallax hero */}
       <div ref={heroRef} className="relative flex h-[90vh] items-center justify-center overflow-hidden">

@@ -85,7 +85,7 @@ export default function EchoMusic() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#04120c] px-6 py-24 text-white">
       <WorkBack />
-      <WorkHero image="/images/shanghai.jpg" caseNumber="05" />
+      <WorkHero image="/images/batman/bat-7.jpg" caseNumber="05" />
 
       <div className="w-full max-w-md">
         <motion.h1

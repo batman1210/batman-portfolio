@@ -51,7 +51,7 @@ export default function Streamflix() {
   return (
     <main className="min-h-screen bg-black px-6 pb-24 pt-24 text-white md:px-12">
       <WorkBack />
-      <WorkHero image="/images/nyc.jpg" caseNumber="03" />
+      <WorkHero image="/images/batman/bat-2.jpg" caseNumber="03" />
 
       <p className="fixed right-6 top-6 z-40 font-display text-2xl font-extrabold tracking-tight text-[#e50914]">
         STREAMFLIX
