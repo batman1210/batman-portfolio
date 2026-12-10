@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import {
   motion,
@@ -13,7 +14,7 @@ type Project = {
   description: string;
   tags: string[];
   year: string;
-  gradient: string;
+  image: string;
   link: string;
 };
 
@@ -24,7 +25,7 @@ const projects: Project[] = [
       "Real-time analytics platform with live data visualizations, customizable widgets, and a command palette.",
     tags: ["Next.js", "TypeScript", "D3.js"],
     year: "2026",
-    gradient: "from-violet-600 via-purple-500 to-fuchsia-400",
+    image: "/images/skyline-1.jpg",
     link: "/work/nebula-dashboard",
   },
   {
@@ -33,7 +34,7 @@ const projects: Project[] = [
       "Headless e-commerce experience with 3D product previews, cart micro-interactions, and one-page checkout.",
     tags: ["React", "Three.js", "Stripe"],
     year: "2025",
-    gradient: "from-cyan-500 via-teal-400 to-emerald-300",
+    image: "/images/cityscape.jpg",
     link: "/work/aurora-commerce",
   },
   {
@@ -42,7 +43,7 @@ const projects: Project[] = [
       "A Netflix-style streaming clone with plan selection, email validation, and animated FAQ sections.",
     tags: ["Next.js", "Framer Motion", "Clone"],
     year: "2025",
-    gradient: "from-red-600 via-rose-500 to-orange-400",
+    image: "/images/nyc.jpg",
     link: "/work/streamflix",
   },
   {
@@ -51,7 +52,7 @@ const projects: Project[] = [
       "Award-style portfolio featuring WebGL particle fields, scroll-driven storytelling, and page transitions.",
     tags: ["Next.js", "GSAP", "WebGL"],
     year: "2024",
-    gradient: "from-blue-600 via-indigo-500 to-violet-400",
+    image: "/images/night-dark.jpg",
     link: "/work/orbit-portfolio",
   },
   {
@@ -60,7 +61,7 @@ const projects: Project[] = [
       "Streaming interface with audio-reactive visualizers, waveform scrubbing, and playlist drag-and-drop.",
     tags: ["React", "Web Audio API"],
     year: "2024",
-    gradient: "from-lime-400 via-green-400 to-teal-400",
+    image: "/images/shanghai.jpg",
     link: "/work/echo-music",
   },
   {
@@ -69,7 +70,7 @@ const projects: Project[] = [
       "Interactive travel journal with parallax maps, cinematic photo reveals, and itinerary animations.",
     tags: ["Next.js", "Mapbox", "Lenis"],
     year: "2023",
-    gradient: "from-amber-400 via-orange-400 to-red-400",
+    image: "/images/bridge.jpg",
     link: "/work/terra-travel",
   },
 ];
@@ -115,16 +116,21 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     >
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition-colors duration-500 group-hover:border-white/25">
         {/* Visual */}
-        <div
-          className={`relative h-64 overflow-hidden bg-gradient-to-br md:h-72 ${project.gradient}`}
-        >
-          <div className="absolute inset-0 bg-black/20 transition-opacity duration-500 group-hover:opacity-0" />
-          <span className="absolute bottom-4 right-6 font-display text-8xl font-bold text-white/20 transition-transform duration-700 group-hover:scale-110">
+        <div className="relative h-64 overflow-hidden md:h-72">
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10 transition-opacity duration-500 group-hover:opacity-40" />
+          <span className="absolute bottom-4 right-6 font-display text-8xl font-bold text-white/25 transition-transform duration-700 group-hover:scale-110 drop-shadow-lg">
             {String(index + 1).padStart(2, "0")}
           </span>
           {/* Hover shine */}
           <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
-          <span className="absolute left-5 top-5 rounded-full bg-black/40 px-3 py-1 font-mono text-xs text-white backdrop-blur-sm">
+          <span className="absolute left-5 top-5 rounded-full bg-black/50 px-3 py-1 font-mono text-xs text-white backdrop-blur-sm">
             {project.year}
           </span>
         </div>

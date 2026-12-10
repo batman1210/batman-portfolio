@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import WorkBack from "@/components/work-back";
+import WorkHero from "@/components/work-hero";
 
 const products = [
   { id: 1, name: "Aurora Lamp", price: 89, gradient: "from-teal-300 to-cyan-500" },
@@ -28,6 +29,7 @@ export default function AuroraCommerce() {
   return (
     <main className="min-h-screen bg-[#f5f2ec] px-6 pb-24 pt-24 text-[#12211c] md:px-12">
       <WorkBack />
+      <WorkHero image="/images/cityscape.jpg" caseNumber="02" />
 
       {/* Cart button */}
       <button

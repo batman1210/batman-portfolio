@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import WorkBack from "@/components/work-back";
+import WorkHero from "@/components/work-hero";
 
 const bars = [42, 68, 35, 80, 55, 92, 61, 74, 48, 88, 66, 97];
 
@@ -36,6 +37,7 @@ export default function NebulaDashboard() {
   return (
     <main className="min-h-screen bg-[#0b0714] px-6 pb-24 pt-24 text-white md:px-12">
       <WorkBack />
+      <WorkHero image="/images/skyline-1.jpg" caseNumber="01" />
 
       <section className="mx-auto max-w-6xl">
         <motion.p

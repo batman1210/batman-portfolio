@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import WorkBack from "@/components/work-back";
+import WorkHero from "@/components/work-hero";
 
 type Particle = { x: number; y: number; vx: number; vy: number };
 
@@ -114,6 +115,7 @@ export default function OrbitPortfolio() {
     <main className="relative min-h-screen overflow-hidden bg-[#030312] text-white">
       <canvas ref={canvasRef} className="fixed inset-0" />
       <WorkBack />
+      <WorkHero image="/images/night-dark.jpg" caseNumber="04" />
 
       <div className="pointer-events-none relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center">
         <motion.p

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import WorkBack from "@/components/work-back";
+import WorkHero from "@/components/work-hero";
 
 const faqs = [
   {
@@ -50,6 +51,7 @@ export default function Streamflix() {
   return (
     <main className="min-h-screen bg-black px-6 pb-24 pt-24 text-white md:px-12">
       <WorkBack />
+      <WorkHero image="/images/nyc.jpg" caseNumber="03" />
 
       <p className="fixed right-6 top-6 z-40 font-display text-2xl font-extrabold tracking-tight text-[#e50914]">
         STREAMFLIX

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import WorkBack from "@/components/work-back";
+import WorkHero from "@/components/work-hero";
 
 type Track = { title: string; artist: string; notes: number[]; bpm: number };
 
@@ -84,6 +85,7 @@ export default function EchoMusic() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#04120c] px-6 py-24 text-white">
       <WorkBack />
+      <WorkHero image="/images/shanghai.jpg" caseNumber="05" />
 
       <div className="w-full max-w-md">
         <motion.h1

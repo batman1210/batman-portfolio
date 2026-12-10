@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import WorkBack from "@/components/work-back";
+import WorkHero from "@/components/work-hero";
 
 const destinations = [
   {
@@ -50,6 +51,7 @@ export default function TerraTravel() {
   return (
     <main className="min-h-screen bg-[#faf6ef] text-[#2d2318]">
       <WorkBack />
+      <WorkHero image="/images/bridge.jpg" caseNumber="06" />
 
       {/* Parallax hero */}
       <div ref={heroRef} className="relative flex h-[90vh] items-center justify-center overflow-hidden">
