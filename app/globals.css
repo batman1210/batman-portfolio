@@ -119,3 +119,20 @@ body {
   will-change: transform;
   contain: layout style paint;
 }
+
+/* Slow rotating light sweep behind the hero headline —
+   transform-only, so it stays on the GPU */
+.conic-sheen {
+  border-radius: 9999px;
+  animation: spin-slow 28s linear infinite;
+  will-change: transform;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

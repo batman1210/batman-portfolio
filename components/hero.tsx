@@ -36,28 +36,48 @@ export default function Hero() {
       ref={ref}
       className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 md:px-10"
     >
-      {/* Ambient orbs */}
+      {/* Aurora backdrop */}
       <div
-        className="orb left-[-10%] top-[-10%] h-[500px] w-[500px]"
-        style={{ "--orb-color": "rgba(124,92,255,0.25)" } as React.CSSProperties}
+        className="orb left-[-15%] top-[-20%] h-[600px] w-[600px]"
+        style={{ "--orb-color": "rgba(124,92,255,0.35)" } as React.CSSProperties}
       />
       <div
-        className="orb bottom-[-15%] right-[-5%] h-[450px] w-[450px]"
+        className="orb bottom-[-25%] right-[-10%] h-[550px] w-[550px]"
         style={{
-          "--orb-color": "rgba(0,229,192,0.15)",
-          animationDelay: "-6s",
+          "--orb-color": "rgba(0,229,192,0.22)",
+          animationDelay: "-4s",
+        } as React.CSSProperties}
+      />
+      <div
+        className="orb left-[30%] top-[10%] h-[350px] w-[350px]"
+        style={{
+          "--orb-color": "rgba(217,70,239,0.20)",
+          animationDelay: "-8s",
         } as React.CSSProperties}
       />
 
+      {/* Rotating conic sheen behind the headline */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[130vmin] w-[130vmin] -translate-x-1/2 -translate-y-1/2">
+        <div
+          className="conic-sheen h-full w-full"
+          style={{
+            background:
+              "conic-gradient(from 0deg, transparent 0deg, rgba(124,92,255,0.12) 60deg, transparent 130deg, rgba(0,229,192,0.10) 220deg, transparent 300deg)",
+            maskImage:
+              "radial-gradient(circle, transparent 20%, black 45%, transparent 75%)",
+          }}
+        />
+      </div>
+
       {/* Grid backdrop */}
       <div
-        className="absolute inset-0 opacity-[0.06]"
+        className="absolute inset-0 opacity-[0.08]"
         style={{
           backgroundImage:
             "linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
+          backgroundSize: "64px 64px",
           maskImage:
-            "radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent)",
+            "radial-gradient(ellipse 75% 65% at 50% 40%, black, transparent)",
         }}
       />
 
