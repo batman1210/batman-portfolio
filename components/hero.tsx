@@ -37,10 +37,16 @@ export default function Hero() {
       className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 md:px-10"
     >
       {/* Ambient orbs */}
-      <div className="orb left-[-10%] top-[-10%] h-[500px] w-[500px] bg-accent/25" />
       <div
-        className="orb bottom-[-15%] right-[-5%] h-[450px] w-[450px] bg-accent-2/15"
-        style={{ animationDelay: "-6s" }}
+        className="orb left-[-10%] top-[-10%] h-[500px] w-[500px]"
+        style={{ "--orb-color": "rgba(124,92,255,0.25)" } as React.CSSProperties}
+      />
+      <div
+        className="orb bottom-[-15%] right-[-5%] h-[450px] w-[450px]"
+        style={{
+          "--orb-color": "rgba(0,229,192,0.15)",
+          animationDelay: "-6s",
+        } as React.CSSProperties}
       />
 
       {/* Grid backdrop */}

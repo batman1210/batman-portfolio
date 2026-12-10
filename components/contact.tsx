@@ -1,12 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const EMAIL = "hello@batman.dev";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const [year, setYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
 
   const copyEmail = async () => {
     try {
@@ -26,7 +31,10 @@ export default function Contact() {
 
   return (
     <footer id="contact" className="relative overflow-hidden border-t border-white/10">
-      <div className="orb left-1/2 top-[-20%] h-[400px] w-[600px] -translate-x-1/2 bg-accent/20" />
+      <div
+        className="orb left-1/2 top-[-20%] h-[400px] w-[600px] -translate-x-1/2"
+        style={{ "--orb-color": "rgba(124,92,255,0.2)" } as React.CSSProperties}
+      />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 pb-10 pt-28 md:px-10 md:pt-40">
         <motion.p
@@ -73,7 +81,7 @@ export default function Contact() {
 
         <div className="mt-24 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 md:flex-row">
           <p className="font-mono text-xs text-muted">
-            © {new Date().getFullYear()} Batman — Built with Next.js & too much coffee
+            © {year ?? ""} Batman — Built with Next.js & too much coffee
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a

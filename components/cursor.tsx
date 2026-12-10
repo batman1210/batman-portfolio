@@ -18,13 +18,21 @@ export default function Cursor() {
     const move = (e: MouseEvent) => {
       x.set(e.clientX);
       y.set(e.clientY);
+    };
+    // Hover detection only when crossing onto a new element,
+    // not on every single mousemove
+    const over = (e: PointerEvent) => {
       const target = e.target as HTMLElement;
       setHovering(
         !!target.closest("a, button, [data-cursor='hover']"),
       );
     };
-    window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
+    window.addEventListener("mousemove", move, { passive: true });
+    window.addEventListener("pointerover", over, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", move);
+      window.removeEventListener("pointerover", over);
+    };
   }, [x, y]);
 
   if (!enabled) return null;

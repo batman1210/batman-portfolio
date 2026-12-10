@@ -19,9 +19,8 @@
   --font-display: var(--font-space-grotesk);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* Smooth scrolling is handled by Lenis; native smooth-scroll here
+   would double-smooth anchors and cause jank */
 
 html.lenis,
 html.lenis body {
@@ -105,10 +104,18 @@ body {
   }
 }
 
+/* GPU-friendly glow: pre-softened gradient instead of an animated
+   filter blur, so the float animation never forces a repaint */
 .orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(100px);
+  background: radial-gradient(
+    circle,
+    var(--orb-color, rgba(124, 92, 255, 0.25)) 0%,
+    transparent 70%
+  );
   animation: float-slow 12s ease-in-out infinite;
   pointer-events: none;
+  will-change: transform;
+  contain: layout style paint;
 }
