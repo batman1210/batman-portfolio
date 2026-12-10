@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import BatIcon from "./bat-icon";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -36,25 +37,30 @@ export default function Hero() {
       ref={ref}
       className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 md:px-10"
     >
-      {/* Aurora backdrop */}
+      {/* Gotham night sky */}
       <div
         className="orb left-[-15%] top-[-20%] h-[600px] w-[600px]"
-        style={{ "--orb-color": "rgba(124,92,255,0.35)" } as React.CSSProperties}
+        style={{ "--orb-color": "rgba(247,198,8,0.16)" } as React.CSSProperties}
       />
       <div
         className="orb bottom-[-25%] right-[-10%] h-[550px] w-[550px]"
         style={{
-          "--orb-color": "rgba(0,229,192,0.22)",
+          "--orb-color": "rgba(143,166,188,0.18)",
           animationDelay: "-4s",
         } as React.CSSProperties}
       />
       <div
         className="orb left-[30%] top-[10%] h-[350px] w-[350px]"
         style={{
-          "--orb-color": "rgba(217,70,239,0.20)",
+          "--orb-color": "rgba(247,198,8,0.10)",
           animationDelay: "-8s",
         } as React.CSSProperties}
       />
+
+      {/* Bat-signal spotlight */}
+      <div className="bat-signal" aria-hidden="true">
+        <BatIcon />
+      </div>
 
       {/* Rotating conic sheen behind the headline */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[130vmin] w-[130vmin] -translate-x-1/2 -translate-y-1/2">
@@ -62,7 +68,7 @@ export default function Hero() {
           className="conic-sheen h-full w-full"
           style={{
             background:
-              "conic-gradient(from 0deg, transparent 0deg, rgba(124,92,255,0.12) 60deg, transparent 130deg, rgba(0,229,192,0.10) 220deg, transparent 300deg)",
+              "conic-gradient(from 0deg, transparent 0deg, rgba(247,198,8,0.10) 60deg, transparent 130deg, rgba(143,166,188,0.12) 220deg, transparent 300deg)",
             maskImage:
               "radial-gradient(circle, transparent 20%, black 45%, transparent 75%)",
           }}
@@ -91,17 +97,17 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.2, ease }}
           className="mb-6 flex items-center gap-3 font-mono text-sm text-muted"
         >
-          <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-accent-2" />
-          Available for freelance work
+          <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-accent" />
+          Bat-Signal: ON — available for freelance work
         </motion.p>
 
         <h1 className="font-display text-[13vw] font-bold leading-[0.95] tracking-tight md:text-[9vw] lg:text-[8vw]">
-          <Line delay={0.3}>CRAFTING</Line>
+          <Line delay={0.3}>GOTHAM-GRADE</Line>
           <Line delay={0.42}>
-            <span className="bg-gradient-to-r from-accent via-fuchsia-400 to-accent-2 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-accent via-amber-300 to-accent-2 bg-clip-text text-transparent">
               DIGITAL
             </span>{" "}
-            <span className="text-stroke">MOTION</span>
+            <span className="text-stroke">VIGILANTE</span>
           </Line>
           <Line delay={0.54}>EXPERIENCES</Line>
         </h1>
@@ -113,8 +119,9 @@ export default function Hero() {
             transition={{ duration: 0.9, delay: 0.8, ease }}
             className="max-w-md text-base leading-relaxed text-muted md:text-lg"
           >
-            I&apos;m Batman — a creative developer turning ideas into immersive,
-            animation-rich websites that people remember.
+            I&apos;m Batman — a creative developer turning ideas into
+            immersive, animation-rich websites. Bad UI doesn&apos;t survive
+            here. Justice delivered at 60fps.
           </motion.p>
 
           <motion.div
@@ -127,8 +134,8 @@ export default function Hero() {
               href="#work"
               className="group relative overflow-hidden rounded-full bg-foreground px-8 py-4 text-sm font-medium text-background"
             >
-              <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
-                View my work
+              <span className="relative z-10 transition-colors duration-300 group-hover:text-background">
+                View my case files
               </span>
               <span className="absolute inset-0 translate-y-full rounded-full bg-accent transition-transform duration-500 ease-out group-hover:translate-y-0" />
             </a>

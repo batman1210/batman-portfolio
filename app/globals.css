@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050505;
-  --foreground: #ededed;
-  --muted: #8a8a8a;
-  --accent: #7c5cff;
-  --accent-2: #00e5c0;
+  --background: #06070a;
+  --foreground: #ececec;
+  --muted: #9aa3ae;
+  --accent: #f7c608;
+  --accent-2: #8fa6bc;
 }
 
 @theme inline {
@@ -40,7 +40,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: #06070a;
 }
 
 ::-webkit-scrollbar {
@@ -55,6 +55,46 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
+}
+
+/* Bat-signal spotlight — pulsing yellow disc with the bat silhouette */
+.bat-signal {
+  position: absolute;
+  top: 9%;
+  right: 5%;
+  width: 170px;
+  height: 170px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(247, 198, 8, 0.95) 0%,
+    rgba(247, 198, 8, 0.4) 42%,
+    transparent 68%
+  );
+  display: grid;
+  place-items: center;
+  animation: signal-pulse 7s ease-in-out infinite;
+  pointer-events: none;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+.bat-signal svg {
+  width: 34%;
+  color: #0a0a0c;
+  filter: drop-shadow(0 0 8px rgba(10, 10, 12, 0.9));
+}
+
+@keyframes signal-pulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.12) rotate(6deg);
+    opacity: 1;
+  }
 }
 
 /* Hide native cursor only on precise pointers where custom cursor runs */

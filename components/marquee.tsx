@@ -1,3 +1,5 @@
+import BatIcon from "./bat-icon";
+
 const items = [
   "React",
   "Next.js",
@@ -22,7 +24,7 @@ export default function Marquee() {
             <span className="font-display text-2xl font-medium text-muted transition-colors hover:text-foreground md:text-3xl">
               {item}
             </span>
-            <span className="h-2 w-2 rounded-full bg-accent" />
+            <BatIcon className="h-2.5 w-5 shrink-0 text-accent" />
           </span>
         ))}
       </div>

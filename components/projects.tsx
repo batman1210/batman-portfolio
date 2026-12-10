@@ -170,17 +170,17 @@ export default function Projects() {
       >
         <div>
           <p className="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-accent">
-            Selected work
+            Case files
           </p>
           <h2 className="font-display text-4xl font-bold tracking-tight md:text-6xl">
-            Projects that
+            Crimes solved
             <br />
-            <span className="text-stroke">speak for themselves</span>
+            <span className="text-stroke">with code</span>
           </h2>
         </div>
         <p className="max-w-xs text-sm leading-relaxed text-muted">
-          A few things I&apos;ve designed and built — each one an excuse to push
-          motion and interaction a little further.
+          A few cases from the Batcave — each one an excuse to push motion
+          and interaction a little further.
         </p>
       </motion.div>
 

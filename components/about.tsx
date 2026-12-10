@@ -3,8 +3,8 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { value: "3+", label: "Years building for the web" },
-  { value: "25+", label: "Projects shipped" },
+  { value: "3+", label: "Years protecting the web" },
+  { value: "25+", label: "Crimes (bad UIs) solved" },
   { value: "60fps", label: "Motion, always" },
 ];
 
@@ -39,9 +39,8 @@ export default function About() {
           transition={{ duration: 0.7, ease }}
           className="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-accent"
         >
-          About me
+          The man behind the mask
         </motion.p>
-
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -52,9 +51,9 @@ export default function About() {
           I believe a website shouldn&apos;t just{" "}
           <span className="text-muted">work</span> — it should{" "}
           <span className="bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent">
-            feel
+            strike
           </span>{" "}
-          like something. Every scroll, hover, and transition is a chance to
+          like the Bat. Every scroll, hover, and transition is a chance to
           make someone smile.
         </motion.h2>
 

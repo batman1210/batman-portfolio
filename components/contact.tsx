@@ -33,7 +33,7 @@ export default function Contact() {
     <footer id="contact" className="relative overflow-hidden border-t border-white/10">
       <div
         className="orb left-1/2 top-[-20%] h-[400px] w-[600px] -translate-x-1/2"
-        style={{ "--orb-color": "rgba(124,92,255,0.2)" } as React.CSSProperties}
+        style={{ "--orb-color": "rgba(247,198,8,0.14)" } as React.CSSProperties}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 pb-10 pt-28 md:px-10 md:pt-40">
@@ -44,9 +44,8 @@ export default function Contact() {
           transition={{ duration: 0.7 }}
           className="mb-6 text-center font-mono text-sm uppercase tracking-[0.3em] text-accent"
         >
-          Got an idea?
+          Gotham needs a developer?
         </motion.p>
-
         <motion.a
           href="mailto:hello@batman.dev"
           initial={{ opacity: 0, y: 50 }}
@@ -56,11 +55,11 @@ export default function Contact() {
           className="group block text-center"
         >
           <span className="font-display text-[11vw] font-bold leading-none tracking-tight transition-colors duration-500 group-hover:text-accent md:text-[8vw]">
-            LET&apos;S BUILD
+            SEND THE
           </span>
           <br />
           <span className="text-stroke font-display text-[11vw] font-bold leading-none tracking-tight md:text-[8vw]">
-            SOMETHING ↗
+            BAT-SIGNAL ↗
           </span>
         </motion.a>
 
@@ -81,14 +80,14 @@ export default function Contact() {
 
         <div className="mt-24 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 md:flex-row">
           <p className="font-mono text-xs text-muted">
-            © {year ?? ""} Batman — Built with Next.js & too much coffee
+            © {year ?? ""} Batman — Built in the Batcave with Next.js
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a
               href={`mailto:${EMAIL}?subject=Let%27s%20build%20something`}
               className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors duration-300 hover:bg-accent hover:text-white"
             >
-              Email me
+              Signal me
             </a>
             <button
               type="button"

@@ -21,9 +21,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Batman — Creative Developer",
+  title: "Batman — The Dark Knight of the Web",
   description:
-    "Portfolio of a creative developer crafting immersive, motion-rich web experiences.",
+    "Portfolio of a creative developer crafting immersive, motion-rich web experiences. Bad UI doesn't survive here.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 
-export default function WorkBack({ label = "Back to portfolio" }: { label?: string }) {
+export default function WorkBack({ label = "Back to the Batcave" }: { label?: string }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: -16 }}

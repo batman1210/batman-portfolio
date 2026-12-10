@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import BatIcon from "./bat-icon";
 
 const links = [
   { label: "Work", href: "#work" },
@@ -33,8 +34,9 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
         <a
           href="#top"
-          className="font-display text-lg font-bold tracking-tight"
+          className="flex items-center gap-2 font-display text-lg font-bold tracking-tight"
         >
+          <BatIcon className="h-3.5 w-7 text-accent" title="batman.dev logo" />
           batman<span className="text-accent">.</span>dev
         </a>
 
