@@ -52,7 +52,7 @@ const projects: Project[] = [
       "Award-style portfolio featuring WebGL particle fields, scroll-driven storytelling, and page transitions.",
     tags: ["Next.js", "GSAP", "WebGL"],
     year: "2024",
-    image: "/images/batman/bat-3.jpg",
+    image: "/images/batman/bat-3.png",
     link: "/work/orbit-portfolio",
   },
   {
