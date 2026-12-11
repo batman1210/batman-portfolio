@@ -21,9 +21,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Batman — The Dark Knight of the Web",
+  title: "MCU — The Multiverse of Devs",
   description:
-    "Portfolio of a creative developer crafting immersive, motion-rich web experiences. Bad UI doesn't survive here.",
+    "Every hero. Every universe. One portal. 13 Marvel and DC heroes, each with their own themed world — built at 60fps.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -111,6 +111,12 @@ body {
   color: transparent;
 }
 
+/* MCU portal variant */
+.mcu-text-stroke {
+  -webkit-text-stroke: 1px rgba(239, 68, 68, 0.4);
+  color: transparent;
+}
+
 .noise::after {
   content: "";
   position: fixed;

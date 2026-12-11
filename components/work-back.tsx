@@ -12,7 +12,7 @@ export default function WorkBack({ label = "Back to the Batcave" }: { label?: st
       className="fixed left-5 top-5 z-50"
     >
       <Link
-        href="/#work"
+        href="/heroes/batman#work"
         className="group flex items-center gap-2 rounded-full border border-current/20 bg-black/30 px-4 py-2 text-sm backdrop-blur-md transition-transform duration-300 hover:-translate-x-1"
       >
         <span aria-hidden>←</span>
