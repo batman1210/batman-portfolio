@@ -78,7 +78,7 @@ export default function ChaosGame() {
                 rotate: [0, -5, 5, -3, 0],
                 scale: [1, 1.1, 0.95, 1.05, 1],
               } : { y: 0, rotate: 0, scale: 1 }}
-              transition={hexed.has(i) ? { duration: 0.6, repeat: Infinity, repeatDelay: Math.random() * 0.5 } : {}}
+              transition={hexed.has(i) ? { duration: 0.6, repeat: Infinity, repeatDelay: i * 0.08 } : {}}
               className="rounded-full border px-3 py-1.5 font-mono text-xs transition-colors duration-300"
               style={{
                 borderColor: hexed.has(i) ? "rgba(244,63,94,0.5)" : "rgba(255,255,255,0.08)",

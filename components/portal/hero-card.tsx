@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useTransition } from "@/context/transition-context";
 
 export type HeroConfig = {
   slug: string;
@@ -26,7 +27,10 @@ export default function HeroCard({
   hero: HeroConfig;
   index: number;
 }) {
-  const ref = useRef<HTMLAnchorElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  const { triggerTransition } = useTransition();
+
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
   const rotateX = useSpring(useTransform(my, [0, 1], [6, -6]), {
@@ -50,10 +54,16 @@ export default function HeroCard({
     my.set(0.5);
   };
 
+  const handleClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    triggerTransition(hero.accentColor, () => {
+      router.push(`/heroes/${hero.slug}`);
+    });
+  };
+
   return (
-    <motion.a
+    <motion.div
       ref={ref}
-      href={`/heroes/${hero.slug}`}
       data-cursor="hover"
       initial={{ opacity: 0, y: 60 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -65,7 +75,8 @@ export default function HeroCard({
       }}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+      onClick={handleClick}
+      style={{ rotateX, rotateY, transformStyle: "preserve-3d", cursor: "pointer" }}
       className="group block [perspective:1200px]"
     >
       <div
@@ -104,7 +115,8 @@ export default function HeroCard({
           <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
 
           {/* Faction badge */}
-          <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/50 px-3 py-1 font-mono text-[10px] uppercase tracking-widest backdrop-blur-sm"
+          <span
+            className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/50 px-3 py-1 font-mono text-[10px] uppercase tracking-widest backdrop-blur-sm"
             style={{ color: hero.accentColor }}
           >
             {hero.faction}
@@ -139,6 +151,6 @@ export default function HeroCard({
           </p>
         </div>
       </div>
-    </motion.a>
+    </motion.div>
   );
 }

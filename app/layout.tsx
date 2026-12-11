@@ -4,6 +4,8 @@ import "./globals.css";
 import SmoothScroll from "@/components/smooth-scroll";
 import Cursor from "@/components/cursor";
 import ScrollProgress from "@/components/scroll-progress";
+import { TransitionProvider } from "@/context/transition-context";
+import PageTransition from "@/components/page-transition";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,11 +35,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="noise custom-cursor-active min-h-full flex flex-col bg-background text-foreground">
-        <SmoothScroll>
-          <Cursor />
-          <ScrollProgress />
-          {children}
-        </SmoothScroll>
+        <TransitionProvider>
+          <SmoothScroll>
+            <Cursor />
+            <ScrollProgress />
+            <PageTransition />
+            {children}
+          </SmoothScroll>
+        </TransitionProvider>
       </body>
     </html>
   );

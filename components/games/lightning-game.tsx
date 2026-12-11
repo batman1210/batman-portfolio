@@ -42,10 +42,10 @@ export default function LightningGame() {
       <div ref={areaRef} onClick={strike}
         className="relative h-64 cursor-crosshair overflow-hidden rounded-xl border border-white/[0.06] bg-black/40">
 
-        {/* Stars bg */}
-        {Array.from({ length: 20 }).map((_, i) => (
+        {/* Stars bg — fixed positions */}
+        {[[5,12],[12,45],[20,8],[28,55],[35,22],[42,38],[50,18],[58,48],[65,28],[73,52],[82,15],[88,42],[93,35],[18,72],[60,65]].map(([l,t],i) => (
           <div key={i} className="absolute h-px w-px rounded-full bg-white/30"
-            style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 60}%` }} />
+            style={{ left: `${l}%`, top: `${t}%` }} />
         ))}
 
         <AnimatePresence>

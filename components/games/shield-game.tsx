@@ -73,10 +73,10 @@ export default function ShieldGame() {
       <div ref={areaRef}
         className="relative h-64 overflow-hidden rounded-xl border border-white/[0.06] bg-black/40">
 
-        {/* Stars */}
-        {Array.from({ length: 12 }).map((_, i) => (
+        {/* Stars — fixed positions to avoid prerender Math.random() error */}
+        {[[8,12],[22,45],[35,8],[48,67],[60,22],[72,55],[15,80],[88,15],[42,38],[65,72],[80,40],[95,85]].map(([l,t], i) => (
           <div key={i} className="absolute h-px w-px rounded-full bg-white/20"
-            style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }} />
+            style={{ left: `${l}%`, top: `${t}%` }} />
         ))}
 
         {/* Shield */}
