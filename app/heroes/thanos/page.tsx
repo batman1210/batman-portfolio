@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import HeroBack from "@/components/hero-back";
 import ScrollProgress from "@/components/scroll-progress";
+import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
+import SnapGame from "@/components/games/snap-game";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -70,6 +72,12 @@ export default function ThanosWorld() {
       <footer className="border-t border-white/[0.06] py-10 text-center">
         <p className="font-mono text-xs text-white/20">The Mad Titan © {new Date().getFullYear()} — Perfectly balanced</p>
       </footer>
+
+      <HeroExtrasWrapper
+        slug="thanos" accentColor="#a855f7"
+        sectionLabel="Infinity Gauntlet" title="Perfectly &" titleStroke="Balanced"
+        game={<SnapGame />}
+      />
     </main>
   );
 }

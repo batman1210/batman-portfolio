@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import HeroBack from "@/components/hero-back";
 import ScrollProgress from "@/components/scroll-progress";
+import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
+import SizeShiftGame from "@/components/games/size-shift-game";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -70,6 +72,12 @@ export default function AntManWorld() {
       <footer className="border-t border-white/[0.06] py-10 text-center">
         <p className="font-mono text-xs text-white/20">Quantum Realm © {new Date().getFullYear()} — Size is relative</p>
       </footer>
+
+      <HeroExtrasWrapper
+        slug="ant-man" accentColor="#ef4444"
+        sectionLabel="Quantum Lab" title="Micro &" titleStroke="Macro"
+        game={<SizeShiftGame />}
+      />
     </main>
   );
 }

@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import HeroBack from "@/components/hero-back";
 import ScrollProgress from "@/components/scroll-progress";
+import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
+import RepulsorGame from "@/components/games/repulsor-game";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -191,6 +193,12 @@ export default function IronManWorld() {
           Stark Industries © {new Date().getFullYear()} — All suits accounted for
         </p>
       </footer>
+
+      <HeroExtrasWrapper
+        slug="iron-man" accentColor="#ef4444"
+        sectionLabel="Stark Arsenal" title="Suit &" titleStroke="Systems"
+        game={<RepulsorGame />}
+      />
     </main>
   );
 }

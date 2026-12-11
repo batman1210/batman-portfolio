@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import HeroBack from "@/components/hero-back";
 import ScrollProgress from "@/components/scroll-progress";
+import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
+import ArrowGame from "@/components/games/arrow-game";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -70,6 +72,12 @@ export default function HawkeyeWorld() {
       <footer className="border-t border-white/[0.06] py-10 text-center">
         <p className="font-mono text-xs text-white/20">Avengers HQ © {new Date().getFullYear()} — Never missed</p>
       </footer>
+
+      <HeroExtrasWrapper
+        slug="hawkeye" accentColor="#7c3aed"
+        sectionLabel="Precision Range" title="Bow &" titleStroke="Arrow"
+        game={<ArrowGame />}
+      />
     </main>
   );
 }

@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import HeroBack from "@/components/hero-back";
 import ScrollProgress from "@/components/scroll-progress";
+import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
+import WebShooterGame from "@/components/games/web-shooter-game";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -114,6 +116,12 @@ export default function SpiderManWorld() {
       <footer className="border-t border-white/[0.06] py-10 text-center">
         <p className="font-mono text-xs text-white/20">Your Friendly Neighbourhood Dev © {new Date().getFullYear()}</p>
       </footer>
+
+      <HeroExtrasWrapper
+        slug="spider-man" accentColor="#ef4444"
+        sectionLabel="Web-Slinger Lab" title="Web &" titleStroke="Shooter"
+        game={<WebShooterGame />}
+      />
     </main>
   );
 }

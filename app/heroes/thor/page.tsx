@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import HeroBack from "@/components/hero-back";
 import ScrollProgress from "@/components/scroll-progress";
+import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
+import LightningGame from "@/components/games/lightning-game";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -113,6 +115,12 @@ export default function ThorWorld() {
       <footer className="border-t border-white/[0.06] py-10 text-center">
         <p className="font-mono text-xs text-white/20">Asgard © {new Date().getFullYear()} — By Odin's beard, the code ships</p>
       </footer>
+
+      <HeroExtrasWrapper
+        slug="thor" accentColor="#60a5fa"
+        sectionLabel="Asgardian Power" title="Thunder &" titleStroke="Mjölnir"
+        game={<LightningGame />}
+      />
     </main>
   );
 }

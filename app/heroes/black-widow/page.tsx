@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import HeroBack from "@/components/hero-back";
 import ScrollProgress from "@/components/scroll-progress";
+import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
+import StealthGame from "@/components/games/stealth-game";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -68,6 +70,12 @@ export default function BlackWidowWorld() {
       <footer className="border-t border-white/[0.06] py-10 text-center">
         <p className="font-mono text-xs text-white/20">S.H.I.E.L.D. Classified © {new Date().getFullYear()}</p>
       </footer>
+
+      <HeroExtrasWrapper
+        slug="black-widow" accentColor="#e11d48"
+        sectionLabel="Red Room" title="Stealth &" titleStroke="Precision"
+        game={<StealthGame />}
+      />
     </main>
   );
 }

@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import HeroBack from "@/components/hero-back";
 import ScrollProgress from "@/components/scroll-progress";
+import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
+import MirrorGame from "@/components/games/mirror-game";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -69,6 +71,12 @@ export default function LokiWorld() {
       <footer className="border-t border-white/[0.06] py-10 text-center">
         <p className="font-mono text-xs text-white/20">Time Variance Authority © {new Date().getFullYear()}</p>
       </footer>
+
+      <HeroExtrasWrapper
+        slug="loki" accentColor="#22c55e"
+        sectionLabel="Mischief & Illusions" title="Mirror &" titleStroke="Illusion"
+        game={<MirrorGame />}
+      />
     </main>
   );
 }

@@ -4,6 +4,7 @@ import Marquee from "@/components/marquee";
 import Projects from "@/components/projects";
 import About from "@/components/about";
 import Contact from "@/components/contact";
+import BatmanExtras from "@/components/hero-extras/batman-extras";
 
 export default function BatmanWorld() {
   return (
@@ -14,6 +15,7 @@ export default function BatmanWorld() {
         <Marquee />
         <Projects />
         <About />
+        <BatmanExtras />
       </main>
       <Contact />
     </>

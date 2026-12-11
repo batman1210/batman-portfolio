@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import HeroBack from "@/components/hero-back";
 import ScrollProgress from "@/components/scroll-progress";
+import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
+import SlingshotGame from "@/components/games/sling-ring-game";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -79,6 +81,12 @@ export default function DrStrangeWorld() {
       <footer className="border-t border-white/[0.06] py-10 text-center">
         <p className="font-mono text-xs text-white/20">Sanctum Sanctorum © {new Date().getFullYear()} — All timelines resolved</p>
       </footer>
+
+      <HeroExtrasWrapper
+        slug="dr-strange" accentColor="#f59e0b"
+        sectionLabel="Sanctum Sanctorum" title="Portal &" titleStroke="Magic"
+        game={<SlingshotGame />}
+      />
     </main>
   );
 }

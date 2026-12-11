@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import HeroBack from "@/components/hero-back";
 import ScrollProgress from "@/components/scroll-progress";
+import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
+import DoomBlastGame from "@/components/games/doom-blast-game";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -69,6 +71,12 @@ export default function DrDoomWorld() {
       <footer className="border-t border-white/[0.06] py-10 text-center">
         <p className="font-mono text-xs text-white/20">Doom Corp © {new Date().getFullYear()} — Latveria runs on Next.js</p>
       </footer>
+
+      <HeroExtrasWrapper
+        slug="dr-doom" accentColor="#16a34a"
+        sectionLabel="Doom's Domain" title="Iron &" titleStroke="Fist"
+        game={<DoomBlastGame />}
+      />
     </main>
   );
 }

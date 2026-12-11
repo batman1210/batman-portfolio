@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import HeroBack from "@/components/hero-back";
 import ScrollProgress from "@/components/scroll-progress";
+import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
+import ChaosGame from "@/components/games/chaos-game";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -70,6 +72,12 @@ export default function ScarletWitchWorld() {
       <footer className="border-t border-white/[0.06] py-10 text-center">
         <p className="font-mono text-xs text-white/20">WandaVision © {new Date().getFullYear()} — Previously on…</p>
       </footer>
+
+      <HeroExtrasWrapper
+        slug="scarlet-witch" accentColor="#f43f5e"
+        sectionLabel="Chaos Realm" title="Hex &" titleStroke="Chaos"
+        game={<ChaosGame />}
+      />
     </main>
   );
 }
