@@ -70,7 +70,7 @@ export default function ScarletWitchWorld() {
       </section>
 
       <footer className="border-t border-white/[0.06] py-10 text-center">
-        <p className="font-mono text-xs text-white/20">WandaVision © {new Date().getFullYear()} — Previously on…</p>
+        <p className="font-mono text-xs text-white/20">WandaVision © 2026 — Previously on…</p>
       </footer>
 
       <HeroExtrasWrapper

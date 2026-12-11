@@ -70,7 +70,7 @@ export default function ThanosWorld() {
       </section>
 
       <footer className="border-t border-white/[0.06] py-10 text-center">
-        <p className="font-mono text-xs text-white/20">The Mad Titan © {new Date().getFullYear()} — Perfectly balanced</p>
+        <p className="font-mono text-xs text-white/20">The Mad Titan © 2026 — Perfectly balanced</p>
       </footer>
 
       <HeroExtrasWrapper

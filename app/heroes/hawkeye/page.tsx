@@ -70,7 +70,7 @@ export default function HawkeyeWorld() {
       </section>
 
       <footer className="border-t border-white/[0.06] py-10 text-center">
-        <p className="font-mono text-xs text-white/20">Avengers HQ © {new Date().getFullYear()} — Never missed</p>
+        <p className="font-mono text-xs text-white/20">Avengers HQ © 2026 — Never missed</p>
       </footer>
 
       <HeroExtrasWrapper

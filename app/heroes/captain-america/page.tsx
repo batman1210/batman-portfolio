@@ -70,7 +70,7 @@ export default function CaptainAmericaWorld() {
       </section>
 
       <footer className="border-t border-white/[0.06] py-10 text-center">
-        <p className="font-mono text-xs text-white/20">The First Avenger © {new Date().getFullYear()}</p>
+        <p className="font-mono text-xs text-white/20">The First Avenger © 2026</p>
       </footer>
 
       <HeroExtrasWrapper

@@ -114,7 +114,7 @@ export default function SpiderManWorld() {
       </section>
 
       <footer className="border-t border-white/[0.06] py-10 text-center">
-        <p className="font-mono text-xs text-white/20">Your Friendly Neighbourhood Dev © {new Date().getFullYear()}</p>
+        <p className="font-mono text-xs text-white/20">Your Friendly Neighbourhood Dev © 2026</p>
       </footer>
 
       <HeroExtrasWrapper

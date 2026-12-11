@@ -221,6 +221,53 @@ Batman is the only hero with a real image (`/images/batman/bat-6.jpg`). All othe
 
 ---
 
+## 3D Statues & Games (Session 4)
+
+### New packages
+- `@react-three/fiber`, `@react-three/drei`, `three`, `@types/three`
+
+### New files
+```
+components/three/hero-statue.tsx       — single file, all 13 statue meshes, shape map by slug
+components/games/batarang-game.tsx     — click to throw, hit 5 targets
+components/games/repulsor-game.tsx     — click to blast, hold to recharge power bar
+components/games/web-shooter-game.tsx  — click to shoot SVG web lines
+components/games/lightning-game.tsx    — click for procedural multi-segment lightning bolt
+components/games/snap-game.tsx         — snap button dusts half the tech stack tags
+components/games/mirror-game.tsx       — cursor ghost trail (4 delayed copies)
+components/games/arrow-game.tsx        — crosshair cursor, click to fire at targets
+components/games/chaos-game.tsx        — progressively hexes/floats all tech tags
+components/games/stealth-game.tsx      — cursor trail / stealth no-trace toggle
+components/games/sling-ring-game.tsx   — draw circle with mouse, portal opens
+components/games/shield-game.tsx       — physics bounce simulation (gravity + wall bounces)
+components/games/size-shift-game.tsx   — click components to scale them up/down
+components/games/doom-blast-game.tsx   — click for ripple wave rings
+components/hero-extras/hero-extras-wrapper.tsx  — reusable section: statue left, game right
+components/hero-extras/batman-extras.tsx        — Batman-specific wrapper (uses accent CSS var)
+```
+
+### Pattern
+Every hero page imports `HeroExtrasWrapper` + their game component. HeroStatue is lazy-loaded with `dynamic(..., { ssr: false })` to avoid Three.js SSR issues.
+
+### Statue shapes per hero
+| Hero | Shape |
+|---|---|
+| Batman | Torus + octahedron |
+| Iron Man | Sphere helmet + gold faceplate + glowing eyes |
+| Thor | Box hammer + cylinder handle |
+| Spider-Man | Distorted icosahedron + web line cylinders |
+| Thanos | Box gauntlet + 6 glowing stone spheres |
+| Loki | Sphere head + 2 horn cones + cylinder body |
+| Hawkeye | Torus bow arc + cylinder arrow + cone tip |
+| Scarlet Witch | Distorted dodecahedron with emissive glow |
+| Black Widow | 2 spheres + hourglass waist + torus widow mark |
+| Dr. Strange | 3 nested torus rings (Eye of Agamotto) |
+| Captain America | 4 stacked cylinders (shield layers) |
+| Ant-Man | Sphere helmet + box faceplate + cylinder antennae (scales up/down) |
+| Dr. Doom | Box iron mask + glowing eye slits + hood |
+
+---
+
 ## Session history
 
 ### Session 1 (reconstructed from code)
@@ -229,7 +276,14 @@ Built batman-city from scratch — full portfolio site with Batman persona, 6 ca
 ### Session 2 — 2026-12-11
 User returned. Steering file created. User hinted at new idea.
 
-### Session 3 — 2026-12-11
+### Session 4 — 2026-12-11
+**3D Statues + Mini Games for all 13 heroes:**
+- Installed `@react-three/fiber`, `@react-three/drei`, `three`, `@types/three`
+- Built `HeroStatue` component — 13 unique geometry-based 3D statues, all in one file, OrbitControls drag to rotate, Float animation, accent color lighting
+- Built 13 mini games (one per hero), all using Framer Motion + React only (no extra deps)
+- Created `HeroExtrasWrapper` — reusable section layout (statue + game side by side)
+- Added extras section to all 13 hero pages
+- TypeScript: 0 errors. Pushed to GitHub (commit a8f5f79)
 **Big refactor — MCU Multiverse of Devs:**
 - New MCU portal at `/` replacing Batman homepage
 - Batman page moved to `/heroes/batman` (all original code intact)

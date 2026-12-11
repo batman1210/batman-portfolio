@@ -113,7 +113,7 @@ export default function ThorWorld() {
       </section>
 
       <footer className="border-t border-white/[0.06] py-10 text-center">
-        <p className="font-mono text-xs text-white/20">Asgard © {new Date().getFullYear()} — By Odin's beard, the code ships</p>
+        <p className="font-mono text-xs text-white/20">Asgard © 2026 — By Odin's beard, the code ships</p>
       </footer>
 
       <HeroExtrasWrapper

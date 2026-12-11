@@ -190,7 +190,7 @@ export default function IronManWorld() {
       {/* Footer */}
       <footer className="border-t border-white/[0.06] py-10 text-center">
         <p className="font-mono text-xs text-white/20">
-          Stark Industries © {new Date().getFullYear()} — All suits accounted for
+          Stark Industries © 2026 — All suits accounted for
         </p>
       </footer>
 

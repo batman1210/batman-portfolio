@@ -69,7 +69,7 @@ export default function DrDoomWorld() {
       </section>
 
       <footer className="border-t border-white/[0.06] py-10 text-center">
-        <p className="font-mono text-xs text-white/20">Doom Corp © {new Date().getFullYear()} — Latveria runs on Next.js</p>
+        <p className="font-mono text-xs text-white/20">Doom Corp © 2026 — Latveria runs on Next.js</p>
       </footer>
 
       <HeroExtrasWrapper

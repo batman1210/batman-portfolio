@@ -39,7 +39,7 @@ export default function Home() {
         {/* Footer */}
         <footer className="border-t border-white/[0.06] py-10 text-center">
           <p className="font-mono text-xs text-white/25">
-            © {new Date().getFullYear()} The Multiverse of Devs — Built with Next.js
+            © 2026 The Multiverse of Devs — Built with Next.js
           </p>
         </footer>
       </main>

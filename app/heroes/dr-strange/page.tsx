@@ -79,7 +79,7 @@ export default function DrStrangeWorld() {
       </section>
 
       <footer className="border-t border-white/[0.06] py-10 text-center">
-        <p className="font-mono text-xs text-white/20">Sanctum Sanctorum © {new Date().getFullYear()} — All timelines resolved</p>
+        <p className="font-mono text-xs text-white/20">Sanctum Sanctorum © 2026 — All timelines resolved</p>
       </footer>
 
       <HeroExtrasWrapper

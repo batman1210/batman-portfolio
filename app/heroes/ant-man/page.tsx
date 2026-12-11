@@ -70,7 +70,7 @@ export default function AntManWorld() {
       </section>
 
       <footer className="border-t border-white/[0.06] py-10 text-center">
-        <p className="font-mono text-xs text-white/20">Quantum Realm © {new Date().getFullYear()} — Size is relative</p>
+        <p className="font-mono text-xs text-white/20">Quantum Realm © 2026 — Size is relative</p>
       </footer>
 
       <HeroExtrasWrapper
