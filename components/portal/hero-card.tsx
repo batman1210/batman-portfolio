@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
@@ -31,16 +31,23 @@ export default function HeroCard({
   const router = useRouter();
   const { triggerTransition } = useTransition();
 
+  // Auto-detect thumbnail from API if no static image is set
+  const [thumbnail, setThumbnail] = useState<string | null>(hero.image);
+
+  useEffect(() => {
+    if (hero.image) return; // already has a static image
+    fetch(`/api/hero-media/${hero.slug}`)
+      .then((r) => r.json())
+      .then(({ images }: { images: string[] }) => {
+        if (images.length > 0) setThumbnail(images[0]);
+      })
+      .catch(() => {});
+  }, [hero.slug, hero.image]);
+
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(my, [0, 1], [6, -6]), {
-    stiffness: 200,
-    damping: 20,
-  });
-  const rotateY = useSpring(useTransform(mx, [0, 1], [-6, 6]), {
-    stiffness: 200,
-    damping: 20,
-  });
+  const rotateX = useSpring(useTransform(my, [0, 1], [6, -6]), { stiffness: 200, damping: 20 });
+  const rotateY = useSpring(useTransform(mx, [0, 1], [-6, 6]), { stiffness: 200, damping: 20 });
 
   const onMouseMove = (e: React.MouseEvent) => {
     const rect = ref.current?.getBoundingClientRect();
@@ -54,8 +61,7 @@ export default function HeroCard({
     my.set(0.5);
   };
 
-  const handleClick = (e: React.MouseEvent) => {
-    e.preventDefault();
+  const handleClick = () => {
     triggerTransition(hero.accentColor, () => {
       router.push(`/heroes/${hero.slug}`);
     });
@@ -68,11 +74,7 @@ export default function HeroCard({
       initial={{ opacity: 0, y: 60 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{
-        duration: 0.7,
-        delay: (index % 4) * 0.08,
-        ease,
-      }}
+      transition={{ duration: 0.7, delay: (index % 4) * 0.08, ease }}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
       onClick={handleClick}
@@ -81,9 +83,7 @@ export default function HeroCard({
     >
       <div
         className="relative overflow-hidden rounded-2xl border bg-white/[0.02] transition-all duration-500"
-        style={{
-          borderColor: `color-mix(in srgb, ${hero.accentColor} 20%, transparent)`,
-        }}
+        style={{ borderColor: `color-mix(in srgb, ${hero.accentColor} 20%, transparent)` }}
         onMouseEnter={(e) => {
           (e.currentTarget as HTMLDivElement).style.borderColor = `color-mix(in srgb, ${hero.accentColor} 60%, transparent)`;
           (e.currentTarget as HTMLDivElement).style.boxShadow = `0 0 40px ${hero.glowColor}, 0 0 80px ${hero.glowColor}`;
@@ -93,25 +93,24 @@ export default function HeroCard({
           (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
         }}
       >
-        {/* Image / Gradient cover */}
+        {/* Thumbnail */}
         <div className="relative h-56 overflow-hidden">
-          {hero.image ? (
+          {thumbnail ? (
             <Image
-              src={hero.image}
+              src={thumbnail}
               alt={hero.name}
               fill
               sizes="(max-width: 768px) 100vw, 25vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-110"
+              className="object-cover object-top transition-transform duration-700 group-hover:scale-110"
             />
           ) : (
-            <div
-              className={`h-full w-full bg-gradient-to-br ${hero.gradient} transition-transform duration-700 group-hover:scale-110`}
-            />
+            <div className={`h-full w-full bg-gradient-to-br ${hero.gradient} transition-transform duration-700 group-hover:scale-110`} />
           )}
+
           {/* Dark overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10 transition-opacity duration-500 group-hover:opacity-60" />
 
-          {/* Hover shine sweep */}
+          {/* Shine sweep */}
           <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
 
           {/* Faction badge */}
@@ -122,7 +121,7 @@ export default function HeroCard({
             {hero.faction}
           </span>
 
-          {/* Hero name large */}
+          {/* Hero name */}
           <div className="absolute bottom-4 left-5 right-5">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/40">
               {hero.alias}

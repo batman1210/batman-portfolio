@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import HeroBack from "@/components/hero-back";
 import ScrollProgress from "@/components/scroll-progress";
 import HeroBackground from "@/components/hero-background";
+import HeroGallery from "@/components/hero-gallery";
 import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -225,6 +226,9 @@ export default function HeroWorldLayout({
           ))}
         </div>
       </section>
+
+      {/* ── PHOTO GALLERY ───────────────────────────────────────── */}
+      <HeroGallery slug={slug} accentColor={accentColor} heroName={config.name} />
 
       {/* ── EXTRAS (3D STATUE + GAME) ────────────────────────────── */}
       <HeroExtrasWrapper
