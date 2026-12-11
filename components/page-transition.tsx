@@ -1,21 +1,20 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useTransition } from "@/context/transition-context";
 
-// Sharp ease-in for the cover swipe, smooth ease-out for the reveal
 const easeIn  = [0.76, 0, 0.24, 1] as const;
 const easeOut = [0.22, 1, 0.36, 1] as const;
 
-export default function PageTransition() {
+// usePathname must be inside Suspense for static prerendering
+function TransitionInner() {
   const { color, isEntering, onOverlayComplete } = useTransition();
   const pathname = usePathname();
   const prevPath = useRef(pathname);
   const [showReveal, setShowReveal] = useState(false);
 
-  // When the pathname changes (new page loaded) start the reveal (slide-out)
   useEffect(() => {
     if (prevPath.current !== pathname) {
       prevPath.current = pathname;
@@ -25,7 +24,6 @@ export default function PageTransition() {
 
   return (
     <>
-      {/* ① Cover — slides IN from left, covering the portal */}
       <AnimatePresence>
         {isEntering && (
           <motion.div
@@ -40,7 +38,6 @@ export default function PageTransition() {
         )}
       </AnimatePresence>
 
-      {/* ② Reveal — slides OUT to right, uncovering the new hero page */}
       <AnimatePresence>
         {showReveal && (
           <motion.div
@@ -55,5 +52,13 @@ export default function PageTransition() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+export default function PageTransition() {
+  return (
+    <Suspense fallback={null}>
+      <TransitionInner />
+    </Suspense>
   );
 }
