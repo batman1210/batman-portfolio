@@ -1,11 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import HeroBack from "@/components/hero-back";
 import ScrollProgress from "@/components/scroll-progress";
 import HeroBackground from "@/components/hero-background";
 import HeroGallery from "@/components/hero-gallery";
 import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
+import { useTransition } from "@/context/transition-context";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -51,6 +53,13 @@ export default function HeroWorldLayout({
     statsLabel = "Arsenal", statsTitle = "Power &", statsStroke = "Abilities",
     game,
   } = config;
+
+  const router = useRouter();
+  const { triggerTransition } = useTransition();
+
+  const goToGallery = () => {
+    triggerTransition(accentColor, () => router.push(`/heroes/${slug}/gallery`));
+  };
 
   return (
     <main className="relative min-h-screen overflow-x-hidden text-white bg-black">
@@ -110,7 +119,7 @@ export default function HeroWorldLayout({
         >
           <a
             href="#missions"
-            className="rounded-full px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
+            className="rounded-full px-8 py-4 text-sm font-semibold transition-all duration-300 hover:scale-105"
             style={{ background: accentColor, color: "#000" }}
           >
             {cta1}
@@ -122,6 +131,13 @@ export default function HeroWorldLayout({
           >
             {cta2}
           </a>
+          <button
+            onClick={goToGallery}
+            className="rounded-full border px-8 py-4 text-sm transition-all duration-300 hover:scale-105"
+            style={{ borderColor: `${accentColor}60`, color: accentColor, background: `${accentColor}10` }}
+          >
+            ⊞ Gallery
+          </button>
         </motion.div>
 
         {/* Scroll indicator */}
