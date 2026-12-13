@@ -5,12 +5,7 @@ import Projects from "@/components/projects";
 import About from "@/components/about";
 import Contact from "@/components/contact";
 import BatmanExtras from "@/components/hero-extras/batman-extras";
-import dynamic from "next/dynamic";
-
-const BackgroundBeams = dynamic(
-  () => import("@/components/ui/background-beams").then((m) => m.BackgroundBeams),
-  { ssr: false }
-);
+import BatmanBeams from "@/components/batman-beams";
 
 export default function BatmanWorld() {
   return (
@@ -18,7 +13,7 @@ export default function BatmanWorld() {
       <Navbar variant="batman" />
       <main className="relative flex-1">
         {/* Background beams behind everything */}
-        <BackgroundBeams className="pointer-events-none opacity-30" />
+        <BatmanBeams />
         <div className="relative z-10">
           <Hero />
           <Marquee />
