@@ -8,6 +8,16 @@ import HeroBackground from "@/components/hero-background";
 import HeroGallery from "@/components/hero-gallery";
 import HeroExtrasWrapper from "@/components/hero-extras/hero-extras-wrapper";
 import { useTransition } from "@/context/transition-context";
+import dynamic from "next/dynamic";
+
+const SparklesCore = dynamic(
+  () => import("@/components/ui/sparkles").then((m) => m.SparklesCore),
+  { ssr: false }
+);
+const Vortex = dynamic(
+  () => import("@/components/ui/vortex").then((m) => m.Vortex),
+  { ssr: false }
+);
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -82,7 +92,18 @@ export default function HeroWorldLayout({
         </motion.p>
 
         {/* Big headline */}
-        <div className="mb-8">
+        <div className="relative mb-8">
+          {/* Sparkles behind the headline */}
+          <div className="pointer-events-none absolute inset-0 -z-10">
+            <SparklesCore
+              background="transparent"
+              minSize={0.4}
+              maxSize={1.2}
+              particleDensity={40}
+              particleColor={accentColor}
+              speed={0.8}
+            />
+          </div>
           {headline.map((word, wi) => (
             <div key={word} className="overflow-hidden">
               <motion.h1
@@ -255,6 +276,30 @@ export default function HeroWorldLayout({
         titleStroke={statsStroke}
         game={game}
       />
+
+      {/* ── VORTEX CTA ───────────────────────────────────────────── */}
+      <section className="relative z-10 overflow-hidden">
+        <Vortex
+          backgroundColor="transparent"
+          baseHue={parseInt(accentColor.replace("#",""), 16) % 360}
+          particleCount={300}
+          className="flex min-h-[260px] flex-col items-center justify-center gap-6 px-6 py-16 text-center"
+        >
+          <h3 className="font-display text-3xl font-bold tracking-tight md:text-4xl" style={{ color: accentColor }}>
+            Enter the {config.name} Universe
+          </h3>
+          <p className="max-w-sm text-sm text-white/50">
+            Every hero. Every world. Built at the speed of light.
+          </p>
+          <a
+            href="/"
+            className="rounded-full px-8 py-3 text-sm font-semibold transition-all duration-300 hover:scale-105"
+            style={{ background: accentColor, color: "#000" }}
+          >
+            ← Back to Portal
+          </a>
+        </Vortex>
+      </section>
 
       {/* ── FOOTER ───────────────────────────────────────────────── */}
       <footer

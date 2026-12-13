@@ -182,3 +182,41 @@ body {
     transform: rotate(360deg);
   }
 }
+
+/* ── Aceternity UI: Aurora Background ─────────────────────────── */
+@theme inline {
+  --animate-aurora: aurora 60s linear infinite;
+  @keyframes aurora {
+    from {
+      background-position: 50% 50%, 50% 50%;
+    }
+    to {
+      background-position: 350% 50%, 350% 50%;
+    }
+  }
+}
+
+/* ── Aceternity UI: Spotlight ──────────────────────────────────── */
+@theme inline {
+  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
+  @keyframes spotlight {
+    0% {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+}
+
+/* ── Aceternity UI: Wavy Background ───────────────────────────── */
+@theme inline {
+  --animate-wave: wave 12s ease infinite;
+  @keyframes wave {
+    0% { d: path("M-160 44C-85 44 -100 60 0 60 100 60 85 44 160 44 235 44 250 60 320 60 400 60 400 44 400 44"); }
+    50% { d: path("M-160 60C-85 60 -100 44 0 44 100 44 85 60 160 60 235 60 250 44 320 44 400 44 400 60 400 60"); }
+    100% { d: path("M-160 44C-85 44 -100 60 0 60 100 60 85 44 160 44 235 44 250 60 320 60 400 60 400 44 400 44"); }
+  }
+}

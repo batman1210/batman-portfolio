@@ -1,6 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Spotlight } from "@/components/ui/spotlight";
+import dynamic from "next/dynamic";
+
+const EncryptedText = dynamic(
+  () => import("@/components/ui/encrypted-text").then((m) => m.EncryptedText),
+  { ssr: false }
+);
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -22,6 +29,16 @@ function Line({ children, delay }: { children: React.ReactNode; delay: number })
 export default function PortalHero() {
   return (
     <section className="relative flex min-h-[70vh] flex-col justify-center overflow-hidden px-6 pb-10 pt-32 md:px-10 md:pt-40">
+      {/* Aceternity Spotlights */}
+      <Spotlight
+        className="-top-40 left-0 md:-top-20 md:left-60"
+        fill="rgba(220,38,38,0.6)"
+      />
+      <Spotlight
+        className="top-10 right-0"
+        fill="rgba(168,85,247,0.4)"
+      />
+
       {/* Cosmic orbs */}
       <div
         className="orb left-[-10%] top-[-15%] h-[500px] w-[500px]"
@@ -90,8 +107,13 @@ export default function PortalHero() {
           transition={{ duration: 0.9, delay: 0.9, ease }}
           className="mt-10 max-w-lg text-base leading-relaxed text-white/50 md:text-lg"
         >
-          Every hero. Every universe. One portal. Choose your champion and
-          enter their world — built at the speed of light, animated at 60fps.
+          <EncryptedText
+            text="Every hero. Every universe. One portal. Choose your champion and enter their world — built at the speed of light, animated at 60fps."
+            revealDelayMs={18}
+            flipDelayMs={40}
+            encryptedClassName="text-white/20"
+            revealedClassName="text-white/50"
+          />
         </motion.p>
 
         <motion.div

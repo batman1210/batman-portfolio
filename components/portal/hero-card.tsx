@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useTransition } from "@/context/transition-context";
+import { GlowingEffect } from "@/components/ui/glowing-effect";
 
 export type HeroConfig = {
   slug: string;
@@ -29,13 +30,19 @@ export default function HeroCard({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const { triggerTransition } = useTransition();
+  const { triggerTransition, phase } = useTransition();
+  const busy = phase !== "idle";
+
+  // Prefetch route on mount so navigation is instant
+  useEffect(() => {
+    router.prefetch(`/heroes/${hero.slug}`);
+  }, [router, hero.slug]);
 
   // Auto-detect thumbnail from API if no static image is set
   const [thumbnail, setThumbnail] = useState<string | null>(hero.image);
 
   useEffect(() => {
-    if (hero.image) return; // already has a static image
+    if (hero.image) return;
     fetch(`/api/hero-media/${hero.slug}`)
       .then((r) => r.json())
       .then(({ images }: { images: string[] }) => {
@@ -46,8 +53,8 @@ export default function HeroCard({
 
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(my, [0, 1], [6, -6]), { stiffness: 200, damping: 20 });
-  const rotateY = useSpring(useTransform(mx, [0, 1], [-6, 6]), { stiffness: 200, damping: 20 });
+  const rotateX = useSpring(useTransform(my, [0, 1], [5, -5]), { stiffness: 300, damping: 30 });
+  const rotateY = useSpring(useTransform(mx, [0, 1], [-5, 5]), { stiffness: 300, damping: 30 });
 
   const onMouseMove = (e: React.MouseEvent) => {
     const rect = ref.current?.getBoundingClientRect();
@@ -62,6 +69,7 @@ export default function HeroCard({
   };
 
   const handleClick = () => {
+    if (busy) return; // prevent double-fire during animation
     triggerTransition(hero.accentColor, () => {
       router.push(`/heroes/${hero.slug}`);
     });
@@ -71,28 +79,38 @@ export default function HeroCard({
     <motion.div
       ref={ref}
       data-cursor="hover"
-      initial={{ opacity: 0, y: 60 }}
+      initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay: (index % 4) * 0.08, ease }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.6, delay: (index % 4) * 0.07, ease }}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
       onClick={handleClick}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d", cursor: "pointer" }}
+      style={{
+        rotateX,
+        rotateY,
+        transformStyle: "preserve-3d",
+        cursor: busy ? "default" : "pointer",
+        pointerEvents: busy ? "none" : "auto",
+      }}
       className="group block [perspective:1200px]"
     >
       <div
-        className="relative overflow-hidden rounded-2xl border bg-white/[0.02] transition-all duration-500"
+        className="relative overflow-hidden rounded-2xl border bg-white/[0.02] transition-[border-color,box-shadow] duration-300"
         style={{ borderColor: `color-mix(in srgb, ${hero.accentColor} 20%, transparent)` }}
         onMouseEnter={(e) => {
-          (e.currentTarget as HTMLDivElement).style.borderColor = `color-mix(in srgb, ${hero.accentColor} 60%, transparent)`;
-          (e.currentTarget as HTMLDivElement).style.boxShadow = `0 0 40px ${hero.glowColor}, 0 0 80px ${hero.glowColor}`;
+          const el = e.currentTarget as HTMLDivElement;
+          el.style.borderColor = `color-mix(in srgb, ${hero.accentColor} 60%, transparent)`;
+          el.style.boxShadow = `0 0 32px ${hero.glowColor}, 0 0 64px ${hero.glowColor}`;
         }}
         onMouseLeave={(e) => {
-          (e.currentTarget as HTMLDivElement).style.borderColor = `color-mix(in srgb, ${hero.accentColor} 20%, transparent)`;
-          (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
+          const el = e.currentTarget as HTMLDivElement;
+          el.style.borderColor = `color-mix(in srgb, ${hero.accentColor} 20%, transparent)`;
+          el.style.boxShadow = "none";
         }}
       >
+        {/* GlowingEffect on hover */}
+        <GlowingEffect disabled={false} spread={30} proximity={80} borderWidth={1} />
         {/* Thumbnail */}
         <div className="relative h-56 overflow-hidden">
           {thumbnail ? (
@@ -101,17 +119,17 @@ export default function HeroCard({
               alt={hero.name}
               fill
               sizes="(max-width: 768px) 100vw, 25vw"
-              className="object-cover object-top transition-transform duration-700 group-hover:scale-110"
+              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className={`h-full w-full bg-gradient-to-br ${hero.gradient} transition-transform duration-700 group-hover:scale-110`} />
+            <div className={`h-full w-full bg-gradient-to-br ${hero.gradient} transition-transform duration-500 group-hover:scale-105`} />
           )}
 
           {/* Dark overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10 transition-opacity duration-500 group-hover:opacity-60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
 
           {/* Shine sweep */}
-          <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+          <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
 
           {/* Faction badge */}
           <span
@@ -127,7 +145,7 @@ export default function HeroCard({
               {hero.alias}
             </p>
             <h3
-              className="font-display text-2xl font-bold leading-tight tracking-tight transition-colors duration-300"
+              className="font-display text-2xl font-bold leading-tight tracking-tight"
               style={{ color: hero.accentColor }}
             >
               {hero.name}
